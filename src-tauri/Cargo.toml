@@ -1,0 +1,32 @@
+[package]
+name = "librepdf-studio-ai"
+version = "2.0.0"
+description = "LibrePDF Studio AI - Editor PDF nativo en Rust + Tauri v2 con Copiloto IA, OCR, Diff y Procesamiento Multihilo"
+authors = ["Comunidad LibrePDF"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lopdf = "0.48"
+rayon = "1.10"
+regex = "1.11"
+once_cell = "1.20"
+similar = "2.6"
+ureq = { version = "2.10", features = ["json", "tls"] }
+base64 = "0.22"
+sha2 = "0.10"
+getrandom = "0.3"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 16
+lto = "thin"
+opt-level = "s"
+strip = true

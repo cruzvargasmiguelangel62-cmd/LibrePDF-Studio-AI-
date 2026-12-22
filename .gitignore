@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.env
+.env.*
+.DS_Store
+.claude/
+# Archivos personales / de prueba: nunca van al repositorio público
+*.local.*
+mis-pdfs/
